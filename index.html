@@ -3,6 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <meta name="theme-color" content="#27ae60">
+    <meta name="description" content="سند - جسر الخير بين المتبرعين والمحتاجين في سوريا">
     <title>سند | مشروع الخير</title>
     <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
     <style>
@@ -15,8 +17,10 @@
             --main-bg: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
         }
 
+        * { box-sizing: border-box; }
+
         body {
-            font-family: 'Tajawal', sans-serif;
+            font-family: 'Tajawal', 'Segoe UI', Tahoma, sans-serif;
             margin: 0;
             padding: 0;
             background: var(--main-bg);
@@ -119,18 +123,8 @@
             color: var(--primary-color);
         }
 
-        .info-text h3 { 
-            margin: 0; 
-            font-size: 16px; 
-            color: var(--text-dark); 
-        }
-
-        .info-text p { 
-            margin: 5px 0 0; 
-            font-size: 13px; 
-            color: var(--text-gray); 
-            line-height: 1.4; 
-        }
+        .info-text h3 { margin: 0; font-size: 16px; color: var(--text-dark); }
+        .info-text p { margin: 5px 0 0; font-size: 13px; color: var(--text-gray); line-height: 1.4; }
 
         .btn-telegram {
             display: flex;
@@ -191,9 +185,7 @@
             box-shadow: 0 10px 30px rgba(0,0,0,0.05);
         }
 
-        .donation-card {
-            text-align: center;
-        }
+        .donation-card { text-align: center; }
 
         .amount-display {
             font-size: 56px;
@@ -237,7 +229,6 @@
             border-radius: 15px;
             background: #f8fafc;
             font-family: inherit;
-            box-sizing: border-box;
             font-size: 15px;
             margin-top: 8px;
         }
@@ -274,6 +265,140 @@
             margin-top: 20px;
         }
 
+        /* ===== بطاقة المنظمة التعريفية (بدون شعار) ===== */
+        .org-card {
+            display: none;
+            background: linear-gradient(135deg, #eafaf1 0%, #d4f5e2 100%);
+            border: 2px solid var(--primary-color);
+            border-radius: 20px;
+            padding: 20px;
+            margin: 15px 0;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .org-card.active { display: block; }
+
+        .org-header {
+            margin-bottom: 14px;
+        }
+
+        .org-label {
+            font-size: 11px;
+            color: var(--primary-dark);
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .org-name {
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--text-dark);
+            margin-top: 4px;
+        }
+
+        .org-bio {
+            font-size: 13.5px;
+            line-height: 1.8;
+            color: var(--text-dark);
+            background: white;
+            padding: 12px 14px;
+            border-radius: 14px;
+            margin: 0 0 12px;
+            border-right: 3px solid var(--primary-color);
+        }
+
+        .org-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .org-meta-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 12px;
+            color: var(--text-gray);
+            background: white;
+            padding: 6px 10px;
+            border-radius: 10px;
+        }
+
+        .org-contact-toggle {
+            width: 100%;
+            background: white;
+            color: var(--primary-dark);
+            border: 1.5px dashed var(--primary-color);
+            padding: 12px;
+            border-radius: 14px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .org-contact-toggle:hover { background: #f0fdf4; }
+
+        .org-contact {
+            margin-top: 12px;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .org-phone-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: white;
+            padding: 12px 15px;
+            border-radius: 14px;
+            gap: 10px;
+        }
+
+        .org-phone {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--primary-dark);
+            direction: ltr;
+            flex: 1;
+        }
+
+        .call-btn, .whatsapp-btn {
+            border: none;
+            padding: 10px 16px;
+            border-radius: 12px;
+            font-family: inherit;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 13px;
+            white-space: nowrap;
+            text-align: center;
+        }
+
+        .call-btn { background: var(--primary-color); color: white; }
+        .call-btn:hover { background: var(--primary-dark); }
+
+        .whatsapp-btn {
+            display: block;
+            background: var(--primary-color);
+            color: white;
+            margin-top: 8px;
+            padding: 12px;
+        }
+
+        .whatsapp-btn:hover { background: var(--primary-dark); }
+
+        .org-note {
+            font-size: 11.5px;
+            color: var(--text-gray);
+            margin-top: 12px;
+            line-height: 1.6;
+            text-align: center;
+        }
+
+        /* ===== المودال ===== */
         .modal-overlay {
             display: none;
             position: fixed;
@@ -285,9 +410,7 @@
             padding: 20px;
         }
 
-        .modal-overlay.active {
-            display: flex;
-        }
+        .modal-overlay.active { display: flex; }
 
         .modal-box {
             width: 100%;
@@ -297,6 +420,8 @@
             padding: 22px;
             box-shadow: 0 20px 60px rgba(0,0,0,0.2);
             animation: popIn 0.25s ease;
+            max-height: 90vh;
+            overflow-y: auto;
         }
 
         @keyframes popIn {
@@ -338,15 +463,8 @@
             cursor: pointer;
         }
 
-        .modal-btn.cancel {
-            background: #edf2f7;
-            color: var(--text-dark);
-        }
-
-        .modal-btn.ok {
-            background: var(--primary-color);
-            color: white;
-        }
+        .modal-btn.cancel { background: #edf2f7; color: var(--text-dark); }
+        .modal-btn.ok { background: var(--primary-color); color: white; }
     </style>
 </head>
 <body>
@@ -357,16 +475,13 @@
     </nav>
 
     <div class="container">
+        <!-- ===== الصفحة الرئيسية ===== -->
         <div id="home" class="page active">
             <div class="hero-section">
-                <div class="hero-icon">
-                    🤝
-                </div>
+                <div class="hero-icon">🤝</div>
                 <h1>سند</h1>
                 <p>نحن جسر الخير بينكم وبين المحتاجين في سوريا، نعمل يداً بيد لتغيير حياة العائلات المتعففة.</p>
             </div>
-
-           
 
             <div class="info-card">
                 <div class="info-icon">
@@ -380,9 +495,9 @@
                     <h3>أبواب الخير</h3>
                     <p>نغطي احتياجات الطعام، اللباس، الدواء</p>
                 </div>
-               
             </div>
-                    <div class="info-card">
+
+            <div class="info-card">
                 <div class="info-icon">
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
@@ -390,21 +505,21 @@
                         <line x1="8" y1="12" x2="16" y2="12"></line>
                     </svg>
                 </div>
-               <div class="info-text">
-                    <h3>مناطق نغطيها </h3>
-                    <p> الرقة ,... </p>
-                      </div>
-               
+                <div class="info-text">
+                    <h3>مناطق نغطيها</h3>
+                    <p>دير الزور، الرقة، حلب، دمشق، حمص، درعا، اللاذقية</p>
+                </div>
             </div>
-                     
-           <a href="https://t.me/Abdalrahman_0" target="_blank" class="btn-telegram">
+
+            <a href="https://t.me/Abdalrahman_0" target="_blank" class="btn-telegram">
                 <svg width="20" height="20" fill="white" viewBox="0 0 24 24">
                     <path d="M12 0c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm4.467 8.246l-1.98 9.33c-.145.674-.547.838-1.11.518l-3.02-2.224-1.457 1.401c-.161.161-.295.295-.604.295l.216-3.07 5.587-5.048c.243-.216-.053-.336-.374-.121l-6.906 4.348-2.97-.927c-.645-.202-.658-.645.135-.954l11.603-4.471c.537-.196 1.006.128.832.941z"/>
                 </svg>
-               للتواصل مع صاحب مشروع سند
+                للتواصل مع صاحب مشروع سند
             </a>
         </div>
 
+        <!-- ===== صفحة التبرع ===== -->
         <div id="donate" class="page">
             <h3 class="section-title">🍎 ماذا ستقدم اليوم؟</h3>
 
@@ -414,18 +529,53 @@
                 <div class="category-item" onclick="selectCat(this, 'دواء')">💊<br>دواء</div>
             </div>
 
+            <!-- اختيار المحافظة والمدينة -->
             <div class="white-card">
-                <label style="font-weight: bold; font-size: 14px;">📍 المدينة</label>
-                <select id="citySelect" class="input-style">
-                    <option value="دير الزور">دير الزور</option>
-                    <option value="حمص">حمص</option>
-                    <option value="دمشق">دمشق</option>
-                    <option value="حلب">حلب</option>
-                    <option value="اللاذقية">اللاذقية</option>
-                    <option value="درعا">درعا</option>
-                </select>
+                <label style="font-weight: bold; font-size: 14px;">🗺️ المحافظة</label>
+                <select id="governorateSelect" class="input-style" onchange="onGovernorateChange()"></select>
+
+                <label style="font-weight: bold; font-size: 14px; display:block; margin-top: 15px;">📍 المدينة</label>
+                <select id="citySelect" class="input-style" onchange="onCityChange()"></select>
+
+                <!-- بطاقة المنظمة التعريفية -->
+                <div id="orgCard" class="org-card">
+                    <div class="org-header">
+                        <div class="org-label">المنظمة المسؤولة</div>
+                        <div class="org-name" id="orgName">—</div>
+                    </div>
+
+                    <p class="org-bio" id="orgBio">—</p>
+
+                    <!-- <div class="org-meta">
+                        <div class="org-meta-item">
+                             <span>🕐</span>
+                            <span id="orgHours">—</span> 
+                        </div>
+                        <div class="org-meta-item">
+                             <span>📍</span>
+                            <span id="orgCityLabel">—</span> 
+                        </div>
+                    </div> -->
+
+                    <button class="org-contact-toggle" onclick="toggleOrgContact()">
+                        📞 عرض وسائل التواصل
+                    </button>
+
+                    <div class="org-contact" id="orgContact" style="display:none;">
+                        <div class="org-phone-row">
+                            <span class="org-phone" id="orgPhone">—</span>
+                            <a id="orgCallLink" class="call-btn" href="#">📞 اتصال</a>
+                        </div>
+                        <a id="orgWhatsappLink" class="whatsapp-btn" href="#" target="_blank" style="display:none;">
+                            💬 واتساب
+                        </a>
+                    </div>
+
+                    
+                </div>
             </div>
 
+            <!-- المبلغ -->
             <div class="donation-card">
                 <div style="font-weight: bold; color: var(--text-gray); margin-bottom: 10px;">💰 حدد المبلغ</div>
                 <div class="amount-display">$<span id="amountText">10</span></div>
@@ -436,23 +586,24 @@
                 <input type="number" id="customInput" class="input-style" style="text-align: center; margin-top: 20px;" placeholder="أو اكتب مبلغاً مخصصاً" oninput="handleManualInput(this.value)">
             </div>
 
+            <!-- بيانات المتبرع -->
             <div class="white-card">
                 <div>
-                    <label style="font-weight: bold; font-size: 14px;"> الاسم الكريم</label>
+                    <label style="font-weight: bold; font-size: 14px;">👤 الاسم الكريم</label>
                     <input type="text" id="donorName" class="input-style" placeholder="يمكنك استخدام اسم مستعار">
                 </div>
 
                 <div style="margin-top: 15px;">
-                    <label style="font-weight: bold; font-size: 14px;"> رقم التواصل</label>
+                    <label style="font-weight: bold; font-size: 14px;">📱 رقم التواصل</label>
                     <input type="tel" id="donorPhone" class="input-style" placeholder="(إختياري) واتساب">
                 </div>
 
                 <div style="margin-top: 15px;">
                     <label style="font-weight: bold; font-size: 14px;">💳 وسيلة التحويل</label>
                     <select id="paymentMethod" class="input-style">
-                        <option value="شام كاش"> شام كاش</option>
-                        <option value="USDT (TRC20)"> USDT (عملات مشفرة)</option>
-                        <option value="ويسترن يونيون"> ويسترن يونيون (مكتب الهرم)</option>
+                        <option value="شام كاش">شام كاش</option>
+                        <option value="USDT (TRC20)">USDT (عملات مشفرة)</option>
+                        <option value="ويسترن يونيون">ويسترن يونيون (مكتب الهرم)</option>
                     </select>
                 </div>
 
@@ -464,6 +615,7 @@
         </div>
     </div>
 
+    <!-- المودال -->
     <div id="donationModal" class="modal-overlay">
         <div class="modal-box">
             <div class="modal-title">معلومات التبرع</div>
@@ -476,9 +628,100 @@
     </div>
 
     <script>
+        /* ============================================================
+           قاعدة البيانات: المحافظة ← المدينة ← المنظمة
+           - org:      اسم المنظمة (إجباري)
+           - bio:      نبذة تعريفية (اختياري)
+           - phone:    رقم الهاتف (اختياري، يُخفى)
+           - whatsapp: رقم واتساب بصيغة دولية بدون + (اختياري)
+           - hours:    ساعات العمل (اختياري)
+           ============================================================ */
+        const locationsData = {
+            
+               
+            
+            "الرقة": {
+                "الرقة (المركز)": {
+                    org: "منظمة الأمل",
+                    bio: "منظمة تعمل على إعادة تأهيل المدارس وتوفير المستلزمات الدراسية للأطفال في الرقة.",
+                    phone: "0995555666",
+                    whatsapp: "963995555666",
+                    hours: "8 صباحاً – 4 مساءً"
+                },
+                " الطبقة": {
+                    org: "البيان",
+                    bio: "فريق ميداني يغطي احتياجات العوئل المحتاجة في مدينة الطبقة وريفها تأسست في بداية الثورة السورية على يد الدكتور محمد المخلف.",
+                    phone: "0988333444",
+                    whatsapp: "963988333444",
+                    
+                }
+            },
+            
+        };
+
         let selectedCategory = "";
         let finalAmount = 10;
         let donationData = {};
+
+        function populateGovernorates() {
+            const govSelect = document.getElementById('governorateSelect');
+            govSelect.innerHTML = Object.keys(locationsData)
+                .map(gov => `<option value="${gov}">${gov}</option>`)
+                .join('');
+            onGovernorateChange();
+        }
+
+        function onGovernorateChange() {
+            const gov = document.getElementById('governorateSelect').value;
+            const citySelect = document.getElementById('citySelect');
+            const cities = locationsData[gov] || {};
+            citySelect.innerHTML = Object.keys(cities)
+                .map(city => `<option value="${city}">${city}</option>`)
+                .join('');
+            onCityChange();
+        }
+
+        function onCityChange() {
+            const gov = document.getElementById('governorateSelect').value;
+            const city = document.getElementById('citySelect').value;
+            const data = locationsData[gov]?.[city];
+            const card = document.getElementById('orgCard');
+
+            if (!data) {
+                card.classList.remove('active');
+                return;
+            }
+
+            document.getElementById('orgName').textContent = data.org;
+            document.getElementById('orgBio').textContent = data.bio || '—';
+            
+            
+
+            document.getElementById('orgPhone').textContent = data.phone || '—';
+            document.getElementById('orgCallLink').href = 'tel:' + (data.phone || '').replace(/\s/g, '');
+
+            const waLink = document.getElementById('orgWhatsappLink');
+            if (data.whatsapp) {
+                waLink.style.display = 'block';
+                waLink.href = `https://wa.me/${data.whatsapp}?text=${encodeURIComponent('مرحباً، أرغب بالتبرع عبر منصة سند في مدينة ' + city)}`;
+            } else {
+                waLink.style.display = 'none';
+            }
+
+            document.getElementById('orgContact').style.display = 'none';
+            document.querySelector('.org-contact-toggle').innerHTML = '📞 عرض وسائل التواصل';
+
+            card.classList.add('active');
+        }
+
+        function toggleOrgContact() {
+            const contact = document.getElementById('orgContact');
+            const btn = document.querySelector('.org-contact-toggle');
+            const isHidden = contact.style.display === 'none';
+
+            contact.style.display = isHidden ? 'block' : 'none';
+            btn.innerHTML = isHidden ? '🔒 إخفاء وسائل التواصل' : '📞 عرض وسائل التواصل';
+        }
 
         function showPage(pageId) {
             document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
@@ -506,11 +749,7 @@
                 if (numVal >= 1) {
                     finalAmount = numVal;
                     document.getElementById('amountText').innerText = finalAmount;
-                    if (numVal >= 1 && numVal <= 100) {
-                        document.getElementById('rangeInput').value = finalAmount;
-                    } else {
-                        document.getElementById('rangeInput').value = 100;
-                    }
+                    document.getElementById('rangeInput').value = Math.min(numVal, 100);
                 } else {
                     alert('❌ المبلغ يجب أن يكون أكبر من صفر');
                     document.getElementById('customInput').value = "";
@@ -527,7 +766,9 @@
             const name = document.getElementById('donorName').value.trim();
             const phone = document.getElementById('donorPhone').value.trim();
             const method = document.getElementById('paymentMethod').value;
+            const gov = document.getElementById('governorateSelect').value;
             const city = document.getElementById('citySelect').value;
+            const orgData = locationsData[gov]?.[city];
 
             if (!selectedCategory) {
                 alert("📦 الرجاء اختيار نوع المساعدة.");
@@ -537,12 +778,23 @@
                 alert("👤 الرجاء إدخال اسمك الكريم.");
                 return;
             }
+            if (!orgData) {
+                alert("📍 الرجاء اختيار محافظة ومدينة صحيحتين.");
+                return;
+            }
 
-            donationData = { name, phone, method, city };
+            donationData = {
+                name, phone, method, gov, city,
+                org: orgData.org,
+                orgPhone: orgData.phone || 'غير محدد',
+                orgWhatsapp: orgData.whatsapp || ''
+            };
 
             document.getElementById('modalBody').innerHTML = `
                 <strong>📦 نوع المساعدة:</strong> ${selectedCategory}<br>
+                <strong>🗺️ المحافظة:</strong> ${gov}<br>
                 <strong>📍 المدينة:</strong> ${city}<br>
+                <strong>🏛️ المنظمة المسؤولة:</strong> ${orgData.org}<br>
                 <strong>💰 المبلغ:</strong> ${finalAmount} دولار<br>
                 <strong>👤 الاسم:</strong> ${name}<br>
                 <strong>💳 وسيلة التحويل:</strong> ${method}<br>
@@ -559,7 +811,7 @@
 
         function confirmDonation() {
             const telegramUser = "Abdalrahman_0";
-            const text = `🌟 تبرع جديد 🌟%0A----------------%0A📦 النوع: ${selectedCategory}%0A📍 المدينة: ${donationData.city}%0A💰 المبلغ: ${finalAmount}$%0A👤 الاسم: ${donationData.name}%0A📱 واتساب: ${donationData.phone || "غير محدد"}%0A💳 الوسيلة: ${donationData.method}%0A----------------%0A📍 يرجى إرسال لقطة شاشة للإيصال للتأكيد.`;
+            const text = `🌟 تبرع جديد 🌟%0A----------------%0A📦 النوع: ${selectedCategory}%0A🗺️ المحافظة: ${donationData.gov}%0A📍 المدينة: ${donationData.city}%0A🏛️ المنظمة: ${donationData.org}%0A💰 المبلغ: ${finalAmount}$%0A👤 الاسم: ${donationData.name}%0A📱 واتساب: ${donationData.phone || "غير محدد"}%0A💳 الوسيلة: ${donationData.method}%0A----------------%0A📍 يرجى إرسال لقطة شاشة للإيصال للتأكيد.`;
             window.location.href = `https://t.me/${telegramUser}?text=${text}`;
         }
 
@@ -569,10 +821,9 @@
         };
 
         window.onload = function() {
+            populateGovernorates();
             const firstCat = document.querySelector('.category-item');
-            if (firstCat) {
-                selectCat(firstCat, 'طعام');
-            }
+            if (firstCat) selectCat(firstCat, 'طعام');
             handleSlider(10);
         }
     </script>
